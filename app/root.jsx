@@ -15,6 +15,7 @@ import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import tailwindCss from './styles/tailwind.css?url';
 import { PageLayout } from './components/PageLayout';
+import { MetaPixel } from './components/MetaPixel';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -88,6 +89,7 @@ export async function loader(args) {
     ...deferredData,
     ...criticalData,
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    publicMetaPixelId: env.PUBLIC_META_PIXEL_ID,
     shop: getShopAnalytics({
       storefront,
       publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
@@ -222,6 +224,7 @@ export default function App() {
       <PageLayout {...data}>
         <Outlet />
       </PageLayout>
+      <MetaPixel pixelId={data.publicMetaPixelId} />
     </Analytics.Provider>
   );
 }
@@ -280,7 +283,7 @@ const FEATURED_PRODUCT_QUERY = `#graphql
 `;
 
 const FALLBACK_PRODUCTS_QUERY = `#graphql
-  query FallbackProducts($country: CountryCode, $language: LanguageCode)
+  query RootFallbackProducts($country: CountryCode, $language: LanguageCode)
     @inContext(country: $country, language: $language) {
     products(first: 1) {
       nodes {

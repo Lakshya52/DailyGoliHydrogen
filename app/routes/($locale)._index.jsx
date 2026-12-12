@@ -220,7 +220,7 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
 /** @typedef {import('@shopify/remix-oxygen').SerializeFrom<typeof loader>} LoaderReturnData */
 
 const FALLBACK_PRODUCTS_QUERY = `#graphql
-  query FallbackProducts($country: CountryCode, $language: LanguageCode)
+  query IndexFallbackProducts($country: CountryCode, $language: LanguageCode)
     @inContext(country: $country, language: $language) {
     products(first: 5) {
       nodes {

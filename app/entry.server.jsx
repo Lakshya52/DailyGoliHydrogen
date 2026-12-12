@@ -22,13 +22,58 @@ export default async function handleRequest(
       checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
+    // Razorpay Magic Checkout loads its SDK from checkout.razorpay.com and
+    // renders the payment UI in Razorpay-hosted frames.
+    scriptSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      'https://checkout.razorpay.com',
+      'https://*.razorpay.com',
+      'https://connect.facebook.net',
+    ],
+    connectSrc: [
+      "'self'",
+      'https://*.myshopify.com',
+      'https://connect.facebook.net',
+      'https://www.facebook.com',
+      'https://api.razorpay.com',
+      'https://lumberjack.razorpay.com',
+      'https://checkout.razorpay.com',
+      'https://*.razorpay.com',
+    ],
+    frameSrc: [
+      "'self'",
+      'https://api.razorpay.com',
+      'https://checkout.razorpay.com',
+      'https://*.razorpay.com',
+    ],
+    imgSrc: [
+      "'self'",
+      'data:',
+      'blob:',
+      'https://cdn.shopify.com',
+      'https://www.facebook.com',
+      'https://cdn.razorpay.com',
+      'https://images.razorpay.com',
+      'https://*.razorpay.com',
+    ],
     styleSrc: [
       "'self'",
       "'unsafe-inline'",
       'https://cdn.shopify.com',
       'https://fonts.googleapis.com',
+      'https://checkout.razorpay.com',
+      'https://cdn.razorpay.com',
+      'https://*.razorpay.com',
     ],
-    fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdn.shopify.com'],
+    fontSrc: [
+      "'self'",
+      'https://fonts.gstatic.com',
+      'https://cdn.shopify.com',
+      'https://cdn.razorpay.com',
+      'https://*.razorpay.com',
+    ],
   });
 
   const body = await renderToReadableStream(

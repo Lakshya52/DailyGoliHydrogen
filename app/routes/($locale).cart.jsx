@@ -1,4 +1,4 @@
-import {useLoaderData, data} from 'react-router';
+import {useLoaderData, data, redirectDocument} from 'react-router';
 import { CartForm } from '@shopify/hydrogen';
 import { CartMain } from '~/components/CartMain';
 
@@ -124,9 +124,12 @@ export async function action({ request, context }) {
   }
 
   const checkout = formData.get('checkout') === 'true';
-  if (checkout && result?.cart?.checkoutUrl) {
-    status = 303;
-    headers.set('Location', result.cart.checkoutUrl);
+  if (checkout && cartId) {
+    // CartForm submits through a fetcher, so a normal redirect would only
+    // update fetcher data. Force a document navigation to the checkout page.
+    // The /checkout loader decides whether Razorpay Magic Checkout is
+    // available and otherwise redirects to Shopify's checkout.
+    return redirectDocument('/checkout', {status: 303, headers});
   }
 
   return data(

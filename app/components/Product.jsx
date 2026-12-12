@@ -7,10 +7,12 @@ import {
   ShoppingBag,
   Copy,
 } from 'lucide-react';
-import {CartForm} from '@shopify/hydrogen';
+import {CartForm, useAnalytics} from '@shopify/hydrogen';
 import UsVsThem from './UsVsThem';
+import {trackMetaEvent} from './MetaPixel';
 import {Link} from 'react-router-dom';
 const Product = ({product}) => {
+  const {canTrack, shop} = useAnalytics();
   // Extract first selling plan (from Shopify Subscriptions app)
   const firstSellingPlan =
     product?.sellingPlanGroups?.nodes?.[0]?.sellingPlans?.nodes?.[0] ?? null;
@@ -678,6 +680,24 @@ const Product = ({product}) => {
                   type="submit"
                   name="checkout"
                   value="true"
+                  onClick={() => {
+                    const unitPrice = Number(selectedVariant?.price?.amount);
+                    const value = Number.isFinite(unitPrice)
+                      ? unitPrice * quantity
+                      : undefined;
+
+                    trackMetaEvent(canTrack, 'AddToCart', {
+                      ...(variantId ? {content_ids: [variantId]} : {}),
+                      content_type: 'product',
+                      content_name: title,
+                      quantity,
+                      ...(Number.isFinite(value) ? {value} : {}),
+                      currency:
+                        selectedVariant?.price?.currencyCode ||
+                        shop?.currency ||
+                        'INR',
+                    });
+                  }}
                   style={{
                     width: '100%',
                     maxWidth: '100%',

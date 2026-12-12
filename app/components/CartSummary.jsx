@@ -1,6 +1,6 @@
 import { CartForm, Money } from '@shopify/hydrogen';
-import { useEffect, useId, useRef, useState } from 'react';
-import { useFetcher } from 'react-router';
+import { useId } from 'react';
+import { Link, useFetcher } from 'react-router';
 
 /**
  * @param {CartSummaryProps}
@@ -107,13 +107,13 @@ function CartCheckoutActions({ checkoutUrl }) {
 
   return (
     <div className="space-y-3">
-      <a
-        href={checkoutUrl}
-        target="_self"
+      <Link
+        to="/checkout"
+        prefetch="intent"
         className="block w-full bg-(--color-primary) hover:opacity-80 text-(--white) font-lex-med py-3 px-4 rounded-xl text-center transition duration-200"
       >
         Proceed to Checkout
-      </a>
+      </Link>
       {/* <a
         href="/#product"
         className="block w-full border border-(--color-primary) hover:bg-(--color-primary)/5 text-(--color-primary) font-lex-med py-3 px-4 rounded-xl text-center transition duration-200"

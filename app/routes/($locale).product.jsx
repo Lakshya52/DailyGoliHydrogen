@@ -137,7 +137,7 @@ const PRODUCT_QUERY = `#graphql
 `;
 
 const FALLBACK_PRODUCTS_QUERY = `#graphql
-  query FallbackProducts($country: CountryCode, $language: LanguageCode)
+  query ProductFallbackProducts($country: CountryCode, $language: LanguageCode)
     @inContext(country: $country, language: $language) {
     products(first: 5) {
       nodes {

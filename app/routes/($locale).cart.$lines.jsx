@@ -57,12 +57,9 @@ export async function loader({request, context, params}) {
   // Update cart id in cookie
   const headers = cart.setCartId(cartResult.id);
 
-  // redirect to checkout
-  if (cartResult.checkoutUrl) {
-    return redirect(cartResult.checkoutUrl, {headers});
-  } else {
-    throw new Error('No checkout URL found');
-  }
+  // redirect to checkout; /checkout falls back to Shopify's checkout when
+  // Razorpay Magic Checkout is not enabled
+  return redirect('/checkout', {headers});
 }
 
 export default function Component() {

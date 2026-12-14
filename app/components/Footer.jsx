@@ -47,7 +47,7 @@ const Footer = () => {
                                     <a href="#faqs" className="block">FAQs</a>
                                 </li>
                                 <li className='cursor-pointer hover:underline text-(--accent)' >
-                                    <a href="/contact" className="block">Contact</a>
+                                    <Link to="/contact" className="block">Contact</Link>
                                 </li>
                                 <li>
                                     <div className="flex gap-5 mt-2">

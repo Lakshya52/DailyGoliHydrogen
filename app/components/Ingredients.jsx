@@ -3,17 +3,17 @@ import React from "react";
 const ingredientsData1 = [
   {
     amount: "296mg",
-    name: "CQR-300",
+    name: "Cissus Extract",
     desc: (
       <>
-        Patented extract for metabolic <br /> health and weight management.
+        Supports metabolic health <br /> and body composition.
       </>
     ),
   },
 
   {
     amount: "148mg",
-    name: "Eriocitrin (Citrus Fruit)",
+    name: "Eriocitrin (From Citrus Fruit)",
     desc: (
       <>
         GLP-1 pathway support and <br /> metabolic efficiency.
@@ -47,7 +47,7 @@ const ingredientsData2 = [
   },
   {
     amount: "112mg",
-    name: "Inulin (Chicory Root)",
+    name: "Inulin (Chicory Root Fiber)",
     desc: (
       <>
         Prebiotic fiber for gut <br /> health and satiety.

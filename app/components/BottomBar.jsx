@@ -88,7 +88,7 @@ const BottomBar = ({product}) => {
         {/* <div className="flex items-center gap-12 animate-marquee whitespace-nowrap text-(--color-primary)">
           <div className="flex items-center gap-12">
             <span className="text-[10px] font-bold uppercase tracking-widest">
-              Natural Metabolism Support • CQR-300 • Berberine
+              Natural Metabolism Support • Cissus Extract • Berberine
             </span>
             <span className="text-[10px] font-bold uppercase tracking-widest">
               Clinically Proven Ingredients • Daily Goli MB-360
@@ -96,7 +96,7 @@ const BottomBar = ({product}) => {
           </div>
           <div className="flex items-center gap-12">
             <span className="text-[10px] font-bold uppercase tracking-widest">
-              Natural Metabolism Support • CQR-300 • Berberine
+              Natural Metabolism Support • Cissus Extract • Berberine
             </span>
             <span className="text-[10px] font-bold uppercase tracking-widest">
               Clinically Proven Ingredients • Daily Goli MB-360

@@ -4,7 +4,7 @@ import { Plus, Minus } from "lucide-react";
 const faqData = [
   {
     q: "What is Daily Goli MB-360?",
-    a: "Daily Goli MB-360 is a plant-based supplement formulated with CQR-300, Berberine and Chromium to support metabolism and manage cravings."
+    a: "Daily Goli MB-360 is a plant-based supplement formulated with Cissus Extract, Berberine and Chromium to support metabolism and manage cravings."
   },
   {
     q: "How does MB-360 support metabolism?",

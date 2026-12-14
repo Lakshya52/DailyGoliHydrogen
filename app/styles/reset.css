@@ -101,6 +101,11 @@ form {
   }
 }
 
+/* Full-width forms such as the contact page (overrides the cap above) */
+.contact-form {
+  max-width: none;
+}
+
 #product-actions > form {
   max-width: none;
   width: 100%;

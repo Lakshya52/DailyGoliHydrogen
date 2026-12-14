@@ -43,7 +43,7 @@ const ProductPage = ({ product }) => {
 
       </div>
       {/* Us vs Them section */}
-      <UsVsThem />
+      <UsVsThem product={product} />
       <Reviews />
       {/* <Facts /> */}
       <Faq />

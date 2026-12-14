@@ -16,7 +16,7 @@ const UsVsThem = lazy(() => import('~/components/UsVsThem'));
 export const meta = () => {
   return [
     { title: 'Daily Goli MB-360 | Natural GLP-1 Metabolism Supplement | Weight Loss Capsules' },
-    { name: 'description', content: 'A plant-based supplement with CQR-300, Berberine & Chromium - designed to support your metabolism, manage cravings, and take control of your wellness journey.' }
+    { name: 'description', content: 'A plant-based supplement with Cissus Extract, Berberine & Chromium - designed to support your metabolism, manage cravings, and take control of your wellness journey.' }
   ];
 };
 
@@ -67,7 +67,7 @@ export default function Homepage() {
         <Ingredients />
         <img src="/images/ribbon2.png" width="1920" height="100" loading="lazy" className="w-full relative z-50" alt="ribbon divider" />
         <Product product={product} />
-        <UsVsThem />
+        <UsVsThem product={product} />
         <Reviews />
         <Faq />
       </Suspense>

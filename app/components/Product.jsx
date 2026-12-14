@@ -353,7 +353,7 @@ const Product = ({product}) => {
                   className="min-h-5 h-5 w-5 min-w-5 max-w-5 max-h-5 text-(--color-primary) "
                 />
                 <p className="text-(--color-primary) text-xl font-lex-reg">
-                  100% Veg Capsules | No artificial additives | FSSAI approved
+                  Veg Capsules | No artificial additives | FSSAI approved
                 </p>
               </div>
             </div>
@@ -750,9 +750,9 @@ const Product = ({product}) => {
 
             {/* Trust Badges */}
             <div className="pt-4 border-t border-(--bg-light) flex items-center justify-center gap-4 text-xs text-(--color-primary) opacity-80">
-              <span>🔒 Secure Checkout</span>
+              <span>🔒 Secure Checkout by RazorPay</span>
               <span>🚚 Ships in 24 Hours</span>
-              <span>✓ Verified Sellers</span>
+              {/* <span>✓ Verified Sellers</span> */}
             </div>
 
             
@@ -803,7 +803,7 @@ const Product = ({product}) => {
                   className="min-h-5 h-5 w-5 min-w-5 max-w-5 max-h-5 text-(--color-primary) "
                 />
                 <p className="text-(--color-primary) text-xl font-lex-reg">
-                  100% Veg Capsules | No artificial additives | FSSAI approved
+                  Veg Capsules | No artificial additives | FSSAI approved
                 </p>
               </div>
             </div>

@@ -1,6 +1,61 @@
-import React from 'react';
+/**
+ * Price of the first variant, matching the default pack selected on the
+ * product page. The product comes from the GraphQL loader, so no extra
+ * Storefront API request is needed.
+ *
+ * @param {{variants?: {nodes?: Array<{price?: {amount?: string; currencyCode?: string}}>}} | null | undefined} product
+ */
+function getFirstVariantPrice(product) {
+  const variant = product?.variants?.nodes?.[0];
+  const amount = Number(variant?.price?.amount);
 
-const UsVsThem = () => {
+  if (!variant?.price?.amount || !Number.isFinite(amount)) {
+    return null;
+  }
+
+  return {
+    amount: variant.price.amount,
+    currencyCode: variant.price.currencyCode,
+  };
+}
+
+/**
+ * @param {{amount: string; currencyCode?: string} | null} price
+ */
+function formatPrice(price) {
+  if (!price) return null;
+
+  const amount = Number(price.amount);
+  if (!Number.isFinite(amount)) return null;
+
+  try {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: price.currencyCode || 'INR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch {
+    return `₹${Math.round(amount).toLocaleString('en-IN')}`;
+  }
+}
+
+const UsVsThem = ({product}) => {
+  const price = getFirstVariantPrice(product);
+  const formattedPrice = formatPrice(price);
+
+  // "Others" is shown as 40% higher than the Daily Goli price.
+  const competitorPrice = price
+    ? {...price, amount: String(Number(price.amount) * 1.4)}
+    : null;
+  const formattedCompetitorPrice = formatPrice(competitorPrice);
+
+  // One pack lasts 30 days (60 capsules at 2/day).
+  const perDayPrice = price
+    ? {...price, amount: String(Number(price.amount) / 30)}
+    : null;
+  const formattedPerDayPrice = formatPrice(perDayPrice);
+
   return (
     <>
       <div className='flex items-center justify-center w-full pb-20' id='comparison' >
@@ -16,7 +71,7 @@ const UsVsThem = () => {
               <thead>
                 <tr className="bg-(--bg-light)">
                   <th className="p-4 md:p-6 text-left"></th>
-                  <th className="bg-(--color-primary) text-(--accent) p-4 md:p-6 text-left font-lex-reg ">
+                  <th className="text-(--color-primary) p-4 md:p-6 text-left font-lex-reg ">
                     Daily Goli MB-360
                   </th>
                   <th className="p-4 md:p-6 text-left font-lex-reg min-w-[120px]">Others</th>
@@ -26,19 +81,27 @@ const UsVsThem = () => {
               <tbody>
                 <tr className="border-b border-(--bg-light)">
                   <td className="p-4 md:p-6 font-lex-reg">Price</td>
-                  <td className="p-4 md:p-6 bg-(--color-primary) text-(--accent) font-lex-reg">₹1,299</td>
-                  <td className="p-4 md:p-6">₹1,799+</td>
+                  <td className="p-4 md:p-6 bg-(--color-primary) text-(--accent) font-lex-reg">
+                    {formattedPrice ?? '—'} <span className="text-(--accent)/55">(60 capsules)</span>
+                  </td>
+                  <td className="p-4 md:p-6">
+                    {formattedCompetitorPrice
+                      ? `${formattedCompetitorPrice}+`
+                      : '—'}
+                  </td>
                 </tr>
 
                 <tr className="border-b border-(--bg-light)">
                   <td className="p-4 md:p-6">Capsules</td>
                   <td className="p-4 md:p-6 bg-(--color-primary) text-(--accent) font-lex-reg">60 Capsules</td>
-                  <td className="p-4 md:p-6">30–60 Capsules</td>
+                  <td className="p-4 md:p-6">30 Capsules</td>
                 </tr>
 
                 <tr className="border-b border-(--bg-light)">
                   <td className="p-4 md:p-6">Value/Day</td>
-                  <td className="p-4 md:p-6 bg-(--color-primary) text-(--accent) font-lex-reg">₹50/day</td>
+                  <td className="p-4 md:p-6 bg-(--color-primary) text-(--accent) font-lex-reg">
+                    {formattedPerDayPrice ? `${formattedPerDayPrice}/day` : '—'}
+                  </td>
                   <td className="p-4 md:p-6">₹33–₹100</td>
                 </tr>
 
@@ -49,7 +112,7 @@ const UsVsThem = () => {
                 </tr>
 
                 <tr className="border-b border-(--bg-light)">
-                  <td className="p-4 md:p-6">CQR-300</td>
+                  <td className="p-4 md:p-6">Cissus Extract</td>
                   <td className="p-4 md:p-6 bg-(--color-primary) text-(--accent) font-lex-reg">✓ 296mg</td>
                   <td className="p-4 md:p-6">✕ Rarely</td>
                 </tr>

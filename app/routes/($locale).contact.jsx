@@ -13,7 +13,7 @@ import {
   Send,
 } from 'lucide-react';
 
-const SUPPORT_EMAIL = 'kdeeventures9@gmail.com';
+const SUPPORT_EMAIL = 'dailygoli.official@gmail.com';
 const SUPPORT_PHONE_DISPLAY = '+91 98189 74293';
 const SUPPORT_PHONE_HREF = 'tel:+919818974293';
 const WHATSAPP_URL = `https://wa.me/919818974293?text=${encodeURIComponent(
@@ -218,15 +218,17 @@ export default function Contact() {
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-(--color-primary) px-6 py-3.5 font-lex-med text-(--accent) transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-(--color-primary)/30 focus:ring-offset-2 sm:w-auto"
-            >
-              Send message
-              <Send size={17} aria-hidden="true" />
-            </button>
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-(--color-primary) px-6 py-3.5 font-lex-med text-(--accent) transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-(--color-primary)/30 focus:ring-offset-2 sm:w-auto"
+              >
+                Send message
+                <Send size={17} aria-hidden="true" />
+              </button>
+            </div>
 
-            <p className="mt-3 text-xs leading-relaxed opacity-55">
+            <p className=" text-xs leading-relaxed opacity-55" style={{marginTop: '0.5rem'}}>
               This opens your email app with the message filled in. You can also
               email us directly at{' '}
               <a

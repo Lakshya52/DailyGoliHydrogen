@@ -64,9 +64,9 @@ const Footer = () => {
                             K Dee Ventures, Shop No-106, <br className='hidden sm:block' />
                             MC Complex, Sector-15, Noida, <br className='hidden sm:block' />
                             Uttar Pradesh – 201301 <br className='hidden sm:block' />
-                            <a href="mailto:kdeeventures9@gmail.com" className='flex items-center gap-2 hover:opacity-80 transition text-(--accent) mt-2'>
+                            <a href="mailto:dailygoli.official@gmail.com" className='flex items-center gap-2 hover:opacity-80 transition text-(--accent) mt-2'>
                                 <Mail size={16} className='text-(--accent) shrink-0' />
-                                <span className='text-(--accent) break-all'>kdeeventures9@gmail.com</span>
+                                <span className='text-(--accent) break-all'>dailygoli.official@gmail.com</span>
                             </a>
                             <a href="tel:+919818974293" className='flex items-center gap-2 hover:opacity-80 transition text-(--accent) mb-2'>
                                 <Phone size={16} className='text-(--accent) shrink-0' />
